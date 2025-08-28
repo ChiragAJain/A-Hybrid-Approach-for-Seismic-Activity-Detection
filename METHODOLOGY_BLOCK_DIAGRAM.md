@@ -171,42 +171,6 @@ Hybrid Approach:
 
 ---
 
-## **KEY INNOVATIONS**
-
-### **1. Adaptive Thresholding**
-```python
-# Dynamic threshold based on signal characteristics
-cft_median = np.median(characteristic_function)
-cft_std = np.std(characteristic_function)
-threshold_on = cft_median + 2 * cft_std
-```
-
-### **2. SE-Net Attention for Seismic Signals**
-```python
-# Temporal attention mechanism
-class SeismicSENet(nn.Module):
-    def forward(self, x):
-        attention = self.fc(self.pool(x))
-        return x * attention  # Focus on important time features
-```
-
-### **3. Multi-Scale Analysis**
-```python
-# Process at different temporal resolutions
-scale1 = full_resolution_cnn(signal)
-scale2 = half_resolution_cnn(downsample(signal, 2))
-scale3 = quarter_resolution_cnn(downsample(signal, 4))
-output = fusion_layer([scale1, scale2, scale3])
-```
-
-### **4. Focal Loss for Imbalanced Data**
-```python
-# Focus learning on hard examples (rare seismic events)
-focal_loss = -α * (1 - p_t)^γ * log(p_t)
-```
-
----
-
 ## **PERFORMANCE VALIDATION**
 
 ### **Training Validation:**
@@ -245,5 +209,6 @@ Confidence Reliability: Probabilistic scoring for decision support
 - **Confidence Scores**: Quantitative reliability assessment
 - **Method Traceability**: Clear decision path from input to output
 - **Performance Metrics**: Comprehensive evaluation framework
+
 
 ---
